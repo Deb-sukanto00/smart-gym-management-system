@@ -3,155 +3,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gym Management System | PHP + MySQL</title>
-<meta name="description" content="A database management course project: a gym management system with admin, trainer and member panels, built with PHP and MySQL.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<title>Smart Gym Management System</title>
 <style>
-:root{--bg:#eef0f1;--ink:#1b1f24;--steel:#5f6b76;--line:#c9cfd3;--accent:#c8102e;--panel:#e2e6e8}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.wrap{width:min(960px,92%);margin:0 auto}
-header.site{border-bottom:2px solid var(--ink)}
-header.site .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 0}
-header.site strong{font:700 1.2rem "Barlow Condensed",Impact,sans-serif;letter-spacing:.03em}
-header.site nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-weight:500}
-header.site nav a:hover{color:var(--accent)}
-.hero{padding:64px 0 40px}
-h1{font:700 clamp(2.8rem,9vw,5.6rem)/.95 "Barlow Condensed",Impact,sans-serif;margin:0 0 18px;letter-spacing:-.01em}
-.hero p.lead{max-width:60ch;font-size:1.15rem;color:var(--steel);margin:0 0 26px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:11px 22px;border-radius:3px;font-weight:500;margin-right:10px}
-.btn:hover{background:var(--accent)}
-.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
-.btn.alt:hover{background:var(--ink);color:#fff}
-h2{font:700 2.1rem "Barlow Condensed",Impact,sans-serif;margin:0 0 6px}
-section{padding:44px 0;border-top:2px solid var(--ink)}
-section>.wrap>p{max-width:62ch;color:var(--steel);margin:0 0 22px}
-table{width:100%;border-collapse:collapse;background:var(--panel)}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font:600 1.05rem "Barlow Condensed",sans-serif;background:var(--ink);color:#fff;letter-spacing:.03em}
-td:first-child{font-weight:500;white-space:nowrap}
-.scroll{overflow-x:auto}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border:2px solid var(--ink);margin:0 0 26px}
-.facts div{padding:18px;border-right:2px solid var(--ink)}
-.facts div:last-child{border-right:0}
-.facts b{display:block;font:700 2.6rem/1 "Barlow Condensed",sans-serif}
-.facts span{color:var(--steel);font-size:.92rem}
-.diagram{background:#fff;border:2px solid var(--ink);padding:14px;overflow-x:auto}
-ol.steps{padding-left:1.2em;max-width:70ch}
-ol.steps li{margin-bottom:10px}
-code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
-code{background:var(--panel);padding:1px 6px;border-radius:3px}
-pre{background:var(--ink);color:#e8ecef;padding:16px;overflow-x:auto;border-radius:3px}
-ul.plain{padding-left:1.1em;margin:0}
-footer{border-top:2px solid var(--ink);padding:26px 0;color:var(--steel);font-size:.92rem}
-@media(max-width:640px){.facts div{border-right:0;border-bottom:2px solid var(--ink)}.facts div:last-child{border-bottom:0}td:first-child{white-space:normal}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  :root { --bg:#0f1115; --card:#181b22; --text:#e8eaf0; --muted:#9aa3b2; --accent:#ff6b2c; --line:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.hero { padding: 80px 0 60px; border-bottom: 1px solid var(--line); }
+  .tag { color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; margin: 12px 0 16px; }
+  .lead { color: var(--muted); font-size: 1.1rem; max-width: 640px; }
+  .btns { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display:inline-block; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: #111; }
+  .btn.ghost { color: var(--accent); }
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  h2 { margin: 0 0 20px; font-size: 1.6rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; color: var(--accent); font-size: 1.1rem; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+  .stat { text-align: center; }
+  .stat strong { display:block; font-size: 2rem; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: .9rem; }
+  .diagram { background: #fff; border-radius: 12px; padding: 16px; overflow-x: auto; }
+  ol.steps { padding-left: 20px; }
+  ol.steps li { margin-bottom: 8px; }
+  code { background: #232834; padding: 2px 6px; border-radius: 4px; font-size: .9em; }
+  .note { background: #231a14; border: 1px solid #5a3a22; border-radius: 10px; padding: 14px 18px; color: #f0c9a8; }
+  .shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:16px; }
+  .shot { background: var(--card); border: 1px dashed var(--line); border-radius: 12px; min-height: 160px; display:flex; align-items:center; justify-content:center; color: var(--muted); text-align:center; padding: 12px; }
+  .shot img { max-width: 100%; border-radius: 8px; }
+  footer { padding: 32px 0 60px; color: var(--muted); font-size: .9rem; }
+  a { color: var(--accent); }
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <strong>GYM MANAGEMENT SYSTEM</strong>
-  <nav><a href="#panels">Panels</a><a href="#database">Database</a><a href="#er">ER diagram</a><a href="#run">Run it</a></nav>
-</div></header>
 
-<main>
-<div class="wrap hero">
-  <h1>Run a whole gym from one database.</h1>
-  <p class="lead">A Database Management course project. Members, trainers, subscriptions, payments, attendance, classes and equipment are all stored in a normalized MySQL database and managed through a PHP web app with login and role-based access.</p>
-  <a class="btn" href="https://github.com/Deb-sukanto00/gym-management-system">View source on GitHub</a>
-  <a class="btn alt" href="#run">How to run it</a>
-</div>
-
-<section id="panels"><div class="wrap">
-  <h2>Three panels, three roles</h2>
-  <p>Each person logs in with an email and password and only sees what their role allows. Pages check the role on the server before showing anything.</p>
-  <div class="scroll"><table>
-    <tr><th>Role</th><th>What they can do</th></tr>
-    <tr><td>Admin</td><td>Add, edit and delete members and trainers. Sell plans and record payments. Check members in and out. Schedule classes, track equipment and maintenance, post announcements. Read revenue and attendance charts. Print invoices.</td></tr>
-    <tr><td>Trainer</td><td>See assigned members, who is visiting, and whose plan ends soon. View each member's body measurement progress and their own class bookings.</td></tr>
-    <tr><td>Member</td><td>See plan status and days left. Book and cancel classes. View payment and attendance history, download invoices, log weight and height, change password.</td></tr>
-  </table></div>
-</div></section>
-
-<section id="database"><div class="wrap">
-  <h2>Database design</h2>
-  <p>The tables are in third normal form. Each fact is stored once, many-to-many links are split into junction tables, and values like BMI and days left are calculated when needed instead of stored.</p>
-  <div class="facts">
-    <div><b>19</b><span>tables in 3NF</span></div>
-    <div><b>2</b><span>views</span></div>
-    <div><b>1</b><span>trigger</span></div>
-    <div><b>1</b><span>stored procedure</span></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">Smart Gym Management System</div>
+    <h1>Run a whole gym from one database.</h1>
+    <p class="lead">Smart Gym Management System is built with PHP and MySQL. It has separate Admin, Trainer and Member panels, a 19-table normalized (3NF) database, and role-based login.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/Deb-sukanto00/smart-gym-management-system">Source code on GitHub</a>
+      <!-- Live demo hoy gele niche link ta boshiye nao, then comment ta shoriye dao -->
+      <!-- <a class="btn ghost" href="LIVE_DEMO_LINK_HERE">Live demo</a> -->
+    </div>
   </div>
-  <div class="scroll"><table>
-    <tr><th>Feature</th><th>How it is used</th></tr>
-    <tr><td>Transactions</td><td>Creating a member (user row plus member row) and selling a plan (subscription plus payment) either fully succeed or roll back.</td></tr>
-    <tr><td>Trigger</td><td><code>trg_booking_capacity</code> blocks a class booking when the class is already full.</td></tr>
-    <tr><td>Views</td><td><code>v_member_overview</code> and <code>v_monthly_revenue</code> feed the member list and the revenue report.</td></tr>
-    <tr><td>Procedure</td><td><code>sp_expire_subscriptions</code> marks plans past their end date as expired.</td></tr>
-    <tr><td>Integrity</td><td>Primary keys, foreign keys with ON DELETE rules, unique emails, indexes on attendance dates and subscriptions.</td></tr>
-  </table></div>
-</div></section>
+</header>
 
-<section id="er"><div class="wrap">
-  <h2>ER diagram</h2>
-  <p>Relationships between the main tables.</p>
-  <div class="diagram"><pre class="mermaid" style="background:none;color:inherit;padding:0">
+<section>
+  <div class="wrap">
+    <h2>Panels</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Admin</h3>
+        <ul>
+          <li>Members, trainers, plans (CRUD + search)</li>
+          <li>Subscriptions with payments</li>
+          <li>Payments with date filter and printable invoice</li>
+          <li>Attendance check-in / check-out</li>
+          <li>Classes, equipment, announcements</li>
+          <li>Reports with charts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Trainer</h3>
+        <ul>
+          <li>Own dashboard and classes</li>
+          <li>Own assigned members</li>
+          <li>Members expiring within 7 days</li>
+          <li>Member body-measurement progress</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Member</h3>
+        <ul>
+          <li>Dashboard and active plan</li>
+          <li>Book / cancel classes</li>
+          <li>Payment history and invoices</li>
+          <li>Profile, password change, BMI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Database</h2>
+    <div class="stats card">
+      <div class="stat"><strong>19</strong><span>Tables (3NF)</span></div>
+      <div class="stat"><strong>2</strong><span>Views</span></div>
+      <div class="stat"><strong>1</strong><span>Trigger</span></div>
+      <div class="stat"><strong>1</strong><span>Stored procedure</span></div>
+    </div>
+    <p style="color:var(--muted)">Foreign keys with ON DELETE rules, indexes, and a transaction that creates a subscription and its payment together. A trigger blocks class bookings above capacity.</p>
+    <p style="color:var(--muted)"><strong>Security:</strong> password hashing (bcrypt), prepared statements, CSRF tokens, output escaping, session regeneration on login, role-based access control.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>ER diagram (simplified)</h2>
+    <p style="color:var(--muted)">This is an overview of the main tables and relationships. The full diagram is in <code>database/er_diagram.mermaid</code> in the repository.</p>
+    <div class="diagram">
+      <pre class="mermaid">
 erDiagram
-  roles ||--o{ users : has
-  users ||--o| trainers : "is a"
-  users ||--o| members : "is a"
-  specializations ||--o{ trainers : classifies
-  trainers ||--o{ members : "assigned to"
-  members ||--o{ body_measurements : records
-  members ||--o{ subscriptions : buys
-  membership_plans ||--o{ subscriptions : defines
-  subscriptions ||--o{ payments : "paid by"
-  payment_methods ||--o{ payments : uses
-  members ||--o{ attendance : "checks in"
-  trainers ||--o{ classes : teaches
-  rooms ||--o{ classes : hosts
-  classes ||--o{ class_bookings : has
-  members ||--o{ class_bookings : makes
-  equipment_categories ||--o{ equipment : groups
-  equipment ||--o{ maintenance_logs : has
-  users ||--o{ announcements : posts
-  users ||--o{ activity_logs : generates
-  </pre></div>
-</div></section>
+  ROLES ||--o{ USERS : has
+  USERS ||--o| MEMBERS : "is a"
+  USERS ||--o| TRAINERS : "is a"
+  USERS ||--o{ ACTIVITY_LOGS : writes
+  SPECIALIZATIONS ||--o{ TRAINERS : has
+  TRAINERS ||--o{ MEMBERS : trains
+  MEMBERS ||--o{ BODY_MEASUREMENTS : records
+  MEMBERSHIP_PLANS ||--o{ SUBSCRIPTIONS : offered_in
+  MEMBERS ||--o{ SUBSCRIPTIONS : buys
+  SUBSCRIPTIONS ||--o{ PAYMENTS : paid_by
+  PAYMENT_METHODS ||--o{ PAYMENTS : used_in
+  MEMBERS ||--o{ ATTENDANCE : checks_in
+  TRAINERS ||--o{ CLASSES : teaches
+  ROOMS ||--o{ CLASSES : hosts
+  CLASSES ||--o{ CLASS_BOOKINGS : has
+  MEMBERS ||--o{ CLASS_BOOKINGS : books
+  EQUIPMENT_CATEGORIES ||--o{ EQUIPMENT : groups
+  EQUIPMENT ||--o{ MAINTENANCE_LOGS : serviced
+  USERS ||--o{ ANNOUNCEMENTS : posts
+      </pre>
+    </div>
+  </div>
+</section>
 
-<section id="built"><div class="wrap">
-  <h2>Built with</h2>
-  <ul class="plain">
-    <li>PHP 8 with PDO and prepared statements</li>
-    <li>MySQL (InnoDB) for the database</li>
-    <li>HTML, CSS and plain JavaScript, with hand-drawn SVG charts</li>
-    <li>Passwords hashed with <code>password_hash()</code>, CSRF tokens on every form, output escaped against XSS</li>
-  </ul>
-</div></section>
+<section>
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p style="color:var(--muted)">Put your screenshots in a <code>screenshots</code> folder next to this file, then replace the boxes below with <code>&lt;img src="screenshots/dashboard.png"&gt;</code>.</p>
+    <div class="shots">
+      <div class="shot">Admin dashboard<br>(screenshots/dashboard.png)</div>
+      <div class="shot">Reports and charts<br>(screenshots/reports.png)</div>
+      <div class="shot">Trainer panel<br>(screenshots/trainer.png)</div>
+    </div>
+  </div>
+</section>
 
-<section id="run"><div class="wrap">
-  <h2>Run it on your computer</h2>
-  <p>This site only describes the project. PHP and MySQL do not run on GitHub Pages, so the app itself needs a local server such as XAMPP.</p>
-  <ol class="steps">
-    <li>Install XAMPP and start Apache and MySQL.</li>
-    <li>Download the code from GitHub and copy the <code>gym_management</code> folder into <code>C:\xampp\htdocs\</code>.</li>
-    <li>Open <code>http://localhost/phpmyadmin</code>, choose Import, and select <code>database/schema.sql</code>.</li>
-    <li>Open <code>http://localhost/gym_management/</code> and register, or ask the course owner for the demo login.</li>
-  </ol>
-  <pre>git clone https://github.com/Deb-sukanto00/gym-management-system.git</pre>
-</div></section>
-</main>
+<section>
+  <div class="wrap">
+    <h2>Run it locally (XAMPP)</h2>
+    <div class="note" style="margin-bottom:16px">GitHub Pages cannot run PHP or MySQL, so this page only describes the project. The app itself runs on a PHP + MySQL server.</div>
+    <ol class="steps">
+      <li>Install XAMPP and start <strong>Apache</strong> and <strong>MySQL</strong>.</li>
+      <li>Copy the project folder to <code>C:\xampp\htdocs\gym_management</code>.</li>
+      <li>Open phpMyAdmin, Import <code>database/schema.sql</code>.</li>
+      <li>Create the first accounts (admin and demo member) with the setup script, then delete it.</li>
+      <li>Optionally import <code>database/seed_data.sql</code> for sample data.</li>
+      <li>Open <code>http://localhost/gym_management/</code> and log in.</li>
+    </ol>
+  </div>
+</section>
 
-<footer><div class="wrap">Database Management course project. Source code and documentation on <a href="https://github.com/Deb-sukanto00/gym-management-system">GitHub</a>.</div></footer>
+<footer>
+  <div class="wrap">
+    Smart Gym Management System &middot;
+    <a href="https://github.com/Deb-sukanto00/smart-gym-management-system">GitHub</a>
+  </div>
+</footer>
 
 <script type="module">
-import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
-mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "default" });
 </script>
 </body>
 </html>
