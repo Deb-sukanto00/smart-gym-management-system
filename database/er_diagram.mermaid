@@ -1,0 +1,67 @@
+erDiagram
+  roles ||--o{ users : has
+  users ||--o| trainers : "is a"
+  users ||--o| members : "is a"
+  specializations ||--o{ trainers : classifies
+  trainers ||--o{ members : "assigned to"
+  members ||--o{ body_measurements : records
+  members ||--o{ subscriptions : buys
+  membership_plans ||--o{ subscriptions : "defines"
+  subscriptions ||--o{ payments : "paid by"
+  payment_methods ||--o{ payments : uses
+  users ||--o{ payments : receives
+  members ||--o{ attendance : "checks in"
+  trainers ||--o{ classes : teaches
+  rooms ||--o{ classes : hosts
+  classes ||--o{ class_bookings : has
+  members ||--o{ class_bookings : makes
+  equipment_categories ||--o{ equipment : groups
+  equipment ||--o{ maintenance_logs : has
+  users ||--o{ announcements : posts
+  users ||--o{ activity_logs : generates
+  users { int user_id PK
+    int role_id FK
+    string full_name
+    string email UK
+    string password_hash
+    string status }
+  members { int member_id PK
+    int user_id FK
+    int trainer_id FK
+    date join_date }
+  trainers { int trainer_id PK
+    int user_id FK
+    int specialization_id FK
+    decimal salary }
+  membership_plans { int plan_id PK
+    string plan_name
+    int duration_days
+    decimal price }
+  subscriptions { int subscription_id PK
+    int member_id FK
+    int plan_id FK
+    date start_date
+    date end_date
+    string status }
+  payments { int payment_id PK
+    int subscription_id FK
+    int method_id FK
+    decimal amount
+    datetime paid_at }
+  attendance { int attendance_id PK
+    int member_id FK
+    datetime check_in
+    datetime check_out }
+  classes { int class_id PK
+    int trainer_id FK
+    int room_id FK
+    string day_of_week
+    int capacity }
+  class_bookings { int booking_id PK
+    int class_id FK
+    int member_id FK
+    date class_date }
+  equipment { int equipment_id PK
+    int category_id FK
+    string name
+    string status }
